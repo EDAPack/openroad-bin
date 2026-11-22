@@ -78,8 +78,14 @@ bazel_args=(
     "--disk_cache=${HOME}/.cache/bazel-disk-cache"
     "--repository_cache=${HOME}/.cache/bazel-repo-cache"
 )
+# Upstream renamed src/ to openroad/ on Nov. 17, 2026
+if test -d openroad/sta; then
+    sta_pkg=openroad/sta
+else
+    sta_pkg=src/sta
+fi
 start=${SECONDS}
-bazelisk build "${bazel_args[@]}" //:openroad //src/sta:opensta 2>&1 | tee ${root}/release/bazel-build.log
+bazelisk build "${bazel_args[@]}" //:openroad //${sta_pkg}:opensta 2>&1 | tee ${root}/release/bazel-build.log
 build_rc=${PIPESTATUS[0]}
 metric "Bazel build time" "$(( (SECONDS - start) / 60 ))m $(( (SECONDS - start) % 60 ))s"
 # e.g. "INFO: 12345 processes: 11000 remote cache hit, 1300 linux-sandbox, ..."
@@ -98,7 +104,7 @@ fi
 #********************************************************************
 echo "=== Installing OpenROAD ==="
 bazelisk run "${bazel_args[@]}" //:install -- ${INSTALL_PREFIX}
-cp -L bazel-bin/src/sta/opensta ${INSTALL_PREFIX}/bin/sta
+cp -L bazel-bin/${sta_pkg}/opensta ${INSTALL_PREFIX}/bin/sta
 chmod u+w ${INSTALL_PREFIX}/bin/*
 
 #********************************************************************
