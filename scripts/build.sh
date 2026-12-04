@@ -79,7 +79,7 @@ bazel_args=(
     "--repository_cache=${HOME}/.cache/bazel-repo-cache"
 )
 start=${SECONDS}
-bazelisk build "${bazel_args[@]}" //:openroad //src/sta:opensta 2>&1 | tee ${root}/release/bazel-build.log
+bazelisk build "${bazel_args[@]}" //:openroad //openroad/sta:opensta 2>&1 | tee ${root}/release/bazel-build.log
 build_rc=${PIPESTATUS[0]}
 metric "Bazel build time" "$(( (SECONDS - start) / 60 ))m $(( (SECONDS - start) % 60 ))s"
 # e.g. "INFO: 12345 processes: 11000 remote cache hit, 1300 linux-sandbox, ..."
@@ -98,7 +98,7 @@ fi
 #********************************************************************
 echo "=== Installing OpenROAD ==="
 bazelisk run "${bazel_args[@]}" //:install -- ${INSTALL_PREFIX}
-cp -L bazel-bin/src/sta/opensta ${INSTALL_PREFIX}/bin/sta
+cp -L bazel-bin/openroad/sta/opensta ${INSTALL_PREFIX}/bin/sta
 chmod u+w ${INSTALL_PREFIX}/bin/*
 
 #********************************************************************
