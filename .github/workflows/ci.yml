@@ -235,12 +235,21 @@ jobs:
                   esac
                 done
                 if [ ${#sky130_dirs[@]} -gt 0 ]; then
-                  # Place sky130* platforms under a top-level sky130/ directory.
-                  # Done with --transform rather than a staging copy, since the
-                  # ivpm cache is read-only and the copy can't be removed.
+                  # Place sky130* platforms under a top-level sky130/ directory,
+                  # via a writable staging copy (the ivpm cache is read-only) so
+                  # the sky130ram macro LEFs can be repaired before packaging.
+                  stage=pdk-stage/sky130
+                  mkdir -p "${stage}"
+                  for d in "${sky130_dirs[@]}"; do
+                    cp -r "${platforms_dir}/${d}" "${stage}/${d}"
+                  done
+                  chmod -R u+w "${stage}"
+                  if [ -d "${stage}/sky130ram" ]; then
+                    python3 scripts/clean_sky130ram_lef.py "${stage}/sky130ram"
+                    python3 scripts/clean_sky130ram_lef.py --check "${stage}"/sky130ram/*/*.lef
+                  fi
                   tar czf release/openroad-pdk-sky130.tar.gz --mode=u+w \
-                    --transform='s,^,sky130/,S' \
-                    -C "${platforms_dir}" "${sky130_dirs[@]}"
+                    -C pdk-stage sky130
                   echo "Created: openroad-pdk-sky130.tar.gz (${sky130_dirs[*]})"
                 fi
                 ls -lh release/
