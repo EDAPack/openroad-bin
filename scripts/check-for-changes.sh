@@ -43,7 +43,7 @@ echo "    OpenROAD-flow-scripts: $FLOW_SCRIPTS_SHA"
 
 # Build script checksum
 echo "  Calculating build script checksum..."
-SCRIPT_CHECKSUM=$(cat scripts/build.sh scripts/package.sh scripts/clean_sky130ram_lef.py ivpm.yaml .github/workflows/ci.yml | sha256sum | cut -d' ' -f1)
+SCRIPT_CHECKSUM=$(cat scripts/build.sh scripts/package.sh scripts/clean_sky130ram_lef.py scripts/add_sky130_corners.sh ivpm.yaml .github/workflows/ci.yml | sha256sum | cut -d' ' -f1)
 echo "    Build scripts: $SCRIPT_CHECKSUM"
 
 # Tcl is no longer tracked here: the Bazel build takes it from OpenROAD's

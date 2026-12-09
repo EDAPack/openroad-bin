@@ -125,7 +125,7 @@ cat > ${INSTALL_PREFIX}/openroad-manifest.json << EOF
     "openroad": "$(cd ${root}/OpenROAD && git rev-parse HEAD)",
     "openroad-flow-scripts": "${orfs_sha}",
     "build-system": "bazel",
-    "build-script-checksum": "$(cat ${root}/scripts/build.sh ${root}/scripts/package.sh ${root}/scripts/clean_sky130ram_lef.py ${root}/ivpm.yaml ${root}/.github/workflows/ci.yml | sha256sum | cut -d' ' -f1)"
+    "build-script-checksum": "$(cat ${root}/scripts/build.sh ${root}/scripts/package.sh ${root}/scripts/clean_sky130ram_lef.py ${root}/scripts/add_sky130_corners.sh ${root}/ivpm.yaml ${root}/.github/workflows/ci.yml | sha256sum | cut -d' ' -f1)"
   },
   "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "release_tag": "${rls_version}"
